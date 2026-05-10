@@ -30,9 +30,9 @@ export default function Home() {
         transition: 'all 0.3s ease'
       }}>
         <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', height: 'var(--header-height)' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 800, fontSize: '1.5rem', letterSpacing: '-0.02em', textShadow: isScrolled ? 'none' : '0 2px 4px rgba(0,0,0,0.5)' }}>
-            <Anchor color={isScrolled ? 'var(--brand-blue)' : '#ffffff'} />
-            <span>MEEFAH <span style={{ color: isScrolled ? 'var(--brand-blue)' : '#ee4d2d' }}>TACKLE</span></span>
+          <div className="header-logo" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 800, fontSize: '1.5rem', letterSpacing: '-0.02em', textShadow: isScrolled ? 'none' : '0 2px 4px rgba(0,0,0,0.5)', whiteSpace: 'nowrap' }}>
+            <Anchor className="logo-icon" color="#ffffff" />
+            <span>MEEFAH <span style={{ color: '#ee4d2d' }}>TACKLE</span></span>
           </div>
           <nav style={{ display: 'flex', gap: '2rem', textShadow: isScrolled ? 'none' : '0 2px 4px rgba(0,0,0,0.5)', fontWeight: isScrolled ? 400 : 600 }} className="desktop-nav">
             <a href="#brands">Brands</a>
@@ -41,8 +41,8 @@ export default function Home() {
             <a href="#reviews">Reviews</a>
           </nav>
           <div>
-            <a href={SHOPEE_LINK} target="_blank" rel="noopener noreferrer" className="shopee-btn" style={{ padding: '0.5rem 1.25rem', display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 800 }}>
-              <ShoppingCart size={18} /> Shop on Shopee
+            <a href={SHOPEE_LINK} target="_blank" rel="noopener noreferrer" className="shopee-btn header-shopee-btn" style={{ padding: '0.5rem 1.25rem', display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 800, whiteSpace: 'nowrap' }}>
+              <ShoppingCart size={18} className="shopee-icon" /> <span className="shopee-text">Shop on Shopee</span>
             </a>
           </div>
         </div>
@@ -299,8 +299,8 @@ export default function Home() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '3rem', marginBottom: '3rem' }}>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 800, fontSize: '1.5rem', marginBottom: '1.5rem' }}>
-                <Anchor color="var(--brand-blue)" />
-                <span>MEEFAH <span style={{ color: 'var(--brand-blue)' }}>TACKLE</span></span>
+                <Anchor color="#ffffff" />
+                <span>MEEFAH <span style={{ color: '#ee4d2d' }}>TACKLE</span></span>
               </div>
               <p style={{ color: 'var(--text-secondary)', marginBottom: '1.5rem' }}>
                 Melaka's ultimate fishing tackle destination. Quality products, best prices, fast delivery.
@@ -363,6 +363,16 @@ export default function Home() {
         }
         @media (max-width: 768px) {
           .desktop-nav { display: none !important; }
+          .header-logo { font-size: 1.25rem !important; gap: 0.25rem !important; }
+          .logo-icon { width: 20px; height: 20px; }
+          .header-shopee-btn { padding: 0.4rem 0.75rem !important; font-size: 0.875rem !important; gap: 0.35rem !important; }
+          .shopee-icon { width: 16px; height: 16px; }
+        }
+        @media (max-width: 400px) {
+          .header-logo { font-size: 1.1rem !important; }
+          .shopee-text { display: none !important; }
+          .header-shopee-btn { padding: 0.5rem !important; }
+          .shopee-icon { width: 18px; height: 18px; }
         }
       `}} />
     </main>
